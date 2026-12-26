@@ -3,7 +3,7 @@ on:
     paths:
       - .github/workflows/*.yml
       - .github/dependabot.yml
-      - .github/jactionlint.yaml
+      - .github/arbitre.yaml
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 jobs:
-  jactionlint:
+  arbitre:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -22,4 +22,4 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/jactionlint@89e2bcc95c89e7d4509061a19636c436f808a726 # v3.0.0
+      - uses: jdx/arbitre@e96132ce6c8d7f0053b56b652f86d8b5ae3e8ef5 # v3.1.0
