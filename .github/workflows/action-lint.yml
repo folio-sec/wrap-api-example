@@ -2,6 +2,7 @@ on:
   pull_request:
     paths:
       - .github/workflows/*.yml
+      - .github/workflows/actions.lock
       - .github/dependabot.yml
       - .github/arbitre.yaml
 
@@ -19,7 +20,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/arbitre@e96132ce6c8d7f0053b56b652f86d8b5ae3e8ef5 # v3.1.0
+      - uses: jdx/arbitre@v3.1.0
