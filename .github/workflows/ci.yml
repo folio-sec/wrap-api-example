@@ -31,7 +31,7 @@ jobs:
       scala: ${{ steps.filter.outputs.scala }}
       typescript: ${{ steps.filter.outputs.typescript }}
     steps:
-      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+      - uses: dorny/paths-filter@v4.0.3
         id: filter
         with:
           filters: |
@@ -114,6 +114,20 @@ jobs:
               - 'typescript/package-lock.json'
               - 'typescript/tsconfig.json'
 
+  # uses: と actions.lock の整合性、および固定した commit の出所を検証する。
+  # lockfile のずれは変更ファイルに関係なく検出したいので、常に実行する。
+  verify-lockfile:
+    runs-on: ubuntu-latest
+    name: Verify actions.lock
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/gh-actions-lock@verify/v0.5.1
+
   golang:
     needs: changes
     if: needs.changes.outputs.golang == 'true'
@@ -184,6 +198,7 @@ jobs:
     if: always()
     needs:
       - changes
+      - verify-lockfile
       - golang
       - java17
       - java8
